@@ -12,35 +12,117 @@
 <body class="landing-page">
 
     <main class="landing-content">
-        <div class="landing-brand">
-            <div class="brand-mark">50</div>
-            <p class="eyebrow">THE GREAT AMERICAN</p>
-            <h1>License Plate<br>Scavenger Hunt</h1>
+
+        <section class="landing-brand">
+            <p class="eyebrow">A ROAD TRIP ADVENTURE</p>
+
+            <h1>
+                License Plate<br>
+                <span>Scavenger Hunt</span>
+            </h1>
+
             <p class="landing-tagline">
-                Explore more. Discover more. Collect them all.
+                Every plate tells a story.<br>
+                How many states can you find?
             </p>
-        </div>
+        </section>
 
         <div class="mountain-art" aria-hidden="true">
-            <div class="mountain mountain-back"></div>
-            <div class="mountain mountain-front"></div>
-            <div class="tree-line">♠　♠　♠　♠　♠　♠</div>
+            <svg viewBox="0 0 430 330"
+                 preserveAspectRatio="xMidYMax slice"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Setting sun -->
+                <circle cx="330" cy="95" r="29" fill="#a68a64"/>
+
+                <!-- Distant mountain range -->
+                <path d="M0 205 L72 135 L112 171 L190 82
+                         L258 157 L310 119 L430 210
+                         L430 330 L0 330 Z"
+                      fill="#656d4a"/>
+
+                <!-- Distant mountain highlights -->
+                <path d="M72 135 L93 158 L112 171 L84 163
+                         L60 174 Z"
+                      fill="#c2c5aa"/>
+
+                <path d="M190 82 L224 132 L258 157
+                         L218 139 L190 119 L160 151 Z"
+                      fill="#c2c5aa"/>
+
+                <path d="M310 119 L341 164 L375 181
+                         L339 169 L310 151 L285 174 Z"
+                      fill="#a4ac86"/>
+
+                <!-- Middle mountain range -->
+                <path d="M-25 240 L65 175 L122 218
+                         L210 143 L285 222 L348 176
+                         L455 246 L455 330 L-25 330 Z"
+                      fill="#414833"/>
+
+                <!-- Rocky mountain faces -->
+                <path d="M65 175 L91 204 L122 218
+                         L85 207 L54 215 Z"
+                      fill="#a4ac86"/>
+
+                <path d="M210 143 L244 190 L285 222
+                         L239 202 L208 179 L178 209 Z"
+                      fill="#b6ad90"/>
+
+                <path d="M348 176 L379 212 L415 229
+                         L375 217 L345 201 L323 219 Z"
+                      fill="#a4ac86"/>
+
+                <!-- Forested foreground -->
+                <path d="M0 263 L28 208 L53 263 L73 219
+                         L101 276 L126 225 L151 280
+                         L177 215 L207 280 L235 230
+                         L263 281 L290 219 L318 278
+                         L346 223 L376 281 L405 222
+                         L440 278 L440 330 L0 330 Z"
+                      fill="#333d29"/>
+
+                <!-- Pine tree details -->
+                <g fill="#252e20">
+                    <path d="M16 310 L37 258 L58 310 Z"/>
+                    <path d="M43 318 L69 245 L95 318 Z"/>
+                    <path d="M100 319 L123 260 L146 319 Z"/>
+                    <path d="M268 320 L291 257 L314 320 Z"/>
+                    <path d="M310 318 L337 244 L364 318 Z"/>
+                    <path d="M369 319 L392 260 L415 319 Z"/>
+                </g>
+
+                <!-- Foreground tree highlights -->
+                <g fill="#656d4a">
+                    <path d="M37 258 L47 283 L29 278 Z"/>
+                    <path d="M69 245 L82 279 L58 273 Z"/>
+                    <path d="M123 260 L135 289 L113 282 Z"/>
+                    <path d="M291 257 L303 286 L281 279 Z"/>
+                    <path d="M337 244 L351 280 L325 272 Z"/>
+                    <path d="M392 260 L404 288 L382 282 Z"/>
+                </g>
+
+            </svg>
         </div>
 
-        <div class="landing-actions">
+        <section class="landing-actions">
             <a href="./players.html" class="btn btn-primary">
-                Start Your Adventure
-                <span aria-hidden="true">→</span>
+                Start game
+                <span aria-hidden="true">›</span>
             </a>
 
-            <a href="./leaderboard.html" class="btn btn-outline-light">
-                View Leaderboard
+            <a href="./leaderboard.html" class="btn btn-secondary">
+                <span aria-hidden="true">♜</span>
+                View leaderboard
             </a>
-        </div>
+
+            <p class="landing-footer">
+                ♧ Spot plates, collect states, make miles memorable.
+            </p>
+        </section>
 
         <p id="welcome-player" class="landing-returning"></p>
 
-        <p class="landing-footer">A FAMILY ROAD TRIP ADVENTURE</p>
     </main>
 
 </body>
