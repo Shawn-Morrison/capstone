@@ -28,16 +28,14 @@
 
         <p class="form-message" id="form-message" role="status"></p>
 
+    </main>
+
+    <div class="continue-action-bar">
         <button id="continue-button" class="btn btn-primary continue-player" disabled>
             Continue
             <span aria-hidden="true">›</span>
         </button>
-
-        <p id="selection-message" class="selection-message">
-            Select a player to continue.
-        </p>
-
-    </main>
+    </div>
 
     <dialog id="create-player-dialog" class="bottom-sheet">
         <form id="create-player-form" class="sheet-content">
@@ -68,8 +66,11 @@
     </dialog>
 
     <nav class="bottom-nav" aria-label="Main navigation">
+        <a href="./index.html" class="nav-item">
+            <span class="nav-icon">⌂</span><span>Home</span>
+        </a>
         <a href="./game.html" class="nav-item">
-            <span class="nav-icon">⌂</span><span>Trail</span>
+            <span class="nav-icon">◴</span><span>Progress</span>
         </a>
         <a href="./collection.html" class="nav-item">
             <span class="nav-icon">▤</span><span>Collection</span>

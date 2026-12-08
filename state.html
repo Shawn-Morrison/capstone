@@ -19,7 +19,7 @@
                 <a href="./game.html" class="state-home-icon" aria-label="Return to game">⌂</a>
             </div>
 
-            <p class="eyebrow light-eyebrow">COLLECTED STATE</p>
+            <p class="eyebrow light-eyebrow" id="state-type-label">COLLECTED STATE</p>
             <h1 id="state-name">Loading...</h1>
             <p id="state-nickname" class="state-nickname"></p>
             <img id="state-plate-image" class="state-plate-image" src="" alt="">
@@ -29,7 +29,7 @@
             <div class="state-capital-card">
                 <img id="state-flag-image" src="" alt="State flag">
                 <div>
-                    <span>STATE CAPITAL</span>
+                    <span id="state-capital-label">STATE CAPITAL</span>
                     <strong id="state-capital">—</strong>
                 </div>
                 <small id="state-abbreviation">—</small>
@@ -47,6 +47,10 @@
         </section>
 
     </main>
+
+    <div id="collection-toast" class="collection-toast" role="status" aria-live="polite" hidden>
+        Plate added!
+    </div>
 
 </body>
 </html>

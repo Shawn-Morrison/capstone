@@ -379,7 +379,7 @@ img {
     bottom: 0;
     left: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     width: 100%;
     max-width: var(--page-width);
     min-height: var(--nav-height);
@@ -429,6 +429,7 @@ img {
     padding-top: max(18px, env(safe-area-inset-top));
     padding-right: 22px;
     padding-left: 22px;
+    padding-bottom: calc(var(--nav-height) + 98px + env(safe-area-inset-bottom));
 }
 
 .back-arrow {
@@ -554,15 +555,22 @@ img {
     text-align: right;
 }
 
-.continue-player {
-    margin-top: 18px;
+.continue-action-bar {
+    position: fixed;
+    z-index: 60;
+    bottom: calc(var(--nav-height) + 8px + env(safe-area-inset-bottom));
+    left: 50%;
+    width: min(100%, var(--page-width));
+    padding: 10px 20px;
+    transform: translateX(-50%);
+    border-top: 1px solid var(--border);
+    background: rgb(255 253 247 / 97%);
+    box-shadow: 0 -5px 16px rgb(65 72 51 / 8%);
+    backdrop-filter: blur(14px);
 }
 
-.selection-message {
-    margin: 10px 0 0;
-    color: var(--muted);
-    font-size: 11px;
-    text-align: center;
+.continue-action-bar .btn {
+    margin: 0;
 }
 
 .form-message {
@@ -932,71 +940,96 @@ img {
     gap: 10px;
 }
 
-.plate-choice {
+.plate-option {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
+    justify-content: center;
     min-width: 0;
-    padding: 9px;
+    min-height: 104px;
+    padding: 10px 8px;
     border: 1.5px solid var(--border);
     border-radius: 11px;
     background: var(--cream);
     color: var(--forest);
-    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
-.plate-choice.selected {
-    border: 2px solid var(--olive);
-    background: #f1f1e5;
-    box-shadow: 0 0 0 2px rgb(101 109 74 / 12%);
+.plate-option:active:not(:disabled) {
+    transform: scale(.98);
 }
 
-.plate-choice img {
+.plate-option.active {
+    border: 2px solid var(--olive);
+    background: #e8eadb;
+    box-shadow: 0 0 0 3px rgb(101 109 74 / 20%), 0 5px 13px rgb(65 72 51 / 12%);
+}
+
+.plate-option img {
     display: block;
     width: 100%;
     height: 57px;
+    margin-bottom: 5px;
     object-fit: contain;
 }
 
-.plate-choice-details {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-top: 6px;
-}
-
-.plate-choice-details strong {
-    font-family: Georgia, serif;
-    font-size: 12px;
-}
-
-.plate-choice-details small {
-    color: var(--muted);
-    font-size: 9px;
-}
-
-.plate-choice-marker {
+.plate-option-marker {
     position: absolute;
-    top: 6px;
+    top: 7px;
     right: 7px;
     display: grid;
     place-items: center;
-    width: 19px;
-    height: 19px;
+    width: 21px;
+    height: 21px;
     border-radius: 50%;
     background: var(--olive);
     color: white;
-    font-size: 11px;
+    font-size: 12px;
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .18s ease, transform .18s ease;
 }
 
-.plate-choice:not(.collected) .plate-choice-marker {
-    display: none;
+.plate-option.active .plate-option-marker {
+    opacity: 1;
+    transform: scale(1);
 }
 
-.plate-choice.collected {
-    opacity: .5;
+.plate-option.collected {
+    border-color: #d4d0c4;
+    background: #e6e2d8;
+    color: #77776d;
+    filter: grayscale(.65);
+    opacity: .52;
+}
+
+.collection-toast {
+    position: fixed;
+    z-index: 80;
+    top: max(20px, env(safe-area-inset-top));
+    left: 50%;
+    padding: 12px 20px;
+    border: 1px solid rgb(194 197 170 / 55%);
+    border-radius: 999px;
+    background: var(--forest-dark);
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    box-shadow: 0 8px 22px rgb(37 46 32 / 24%);
+    opacity: 0;
+    transform: translate(-50%, -10px);
+    transition: opacity .24s ease, transform .24s ease;
+}
+
+.collection-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .discovery-message {

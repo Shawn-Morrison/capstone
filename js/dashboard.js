@@ -29,7 +29,6 @@ const cancelButton = document.getElementById("close-discovery-button");
 
 const discoveryMessage = document.getElementById("discovery-message");
 const discoveryPlayerName = document.getElementById("discovery-player-name");
-const viewCollectionLink = document.getElementById("view-collection-link");
 
 
 // =====================================
@@ -180,11 +179,14 @@ function renderPlateGrid() {
 
         plateCard.className = "plate-option";
 
+        const selected = selectedStateCode === state.abbreviation;
+        plateCard.setAttribute("aria-pressed", String(selected));
+
         if (collected) {
             plateCard.classList.add("collected");
         }
 
-        if (selectedStateCode === state.abbreviation) {
+        if (selected) {
             plateCard.classList.add("active");
         }
 
@@ -196,11 +198,17 @@ function renderPlateGrid() {
         plateImage.alt = `${state.name} license plate`;
 
         const stateName = document.createElement("span");
-stateName.textContent = state.name;
+        stateName.textContent = state.name;
+
+        const selectionMarker = document.createElement("span");
+        selectionMarker.className = "plate-option-marker";
+        selectionMarker.setAttribute("aria-hidden", "true");
+        selectionMarker.textContent = "✓";
 
 plateCard.append(
     plateImage,
-    stateName
+    stateName,
+    selectionMarker
 );
 
         plateCard.addEventListener("click", () => {
@@ -441,26 +449,17 @@ addStateButton.addEventListener("click", () => {
         return;
     }
 
-    const result = recordStateDiscovery(selectedStateCode);
+    try {
+        const stateCode = selectedStateCode;
+        const result = recordStateDiscovery(stateCode);
 
-    if (result.success) {
-
-        const foundState = states.find(state => state.abbreviation === selectedStateCode);
-        discoveryMessage.textContent = `${foundState?.name || selectedStateCode} added! You earned ${result.pointsAwarded} points${result.pointsAwarded === 15 ? " (including the 5-point first-finder bonus)" : ""}.`;
-
-        addStateButton.disabled = true;
-
-        viewCollectionLink.hidden = false;
-
-        selectedStateCode = "";
-
-        renderPlateGrid();
-
-        activePlayer = getActivePlayer();
-        renderDashboard();
-
-    } else if (result.alreadyCollected) {
-        discoveryMessage.textContent = "You've already collected this plate.";
+        if (result.success) {
+            window.location.href = `./state.html?state=${encodeURIComponent(stateCode)}&added=1`;
+        } else if (result.alreadyCollected) {
+            discoveryMessage.textContent = "You've already collected this plate.";
+        }
+    } catch (error) {
+        discoveryMessage.textContent = error.message;
     }
 
 });

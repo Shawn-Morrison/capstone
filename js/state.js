@@ -11,6 +11,9 @@ const stateCapital = document.getElementById("state-capital");
 const stateAbbreviation = document.getElementById("state-abbreviation");
 
 const stateFactsList = document.getElementById("state-facts-list");
+const stateTypeLabel = document.getElementById("state-type-label");
+const stateCapitalLabel = document.getElementById("state-capital-label");
+const collectionToast = document.getElementById("collection-toast");
 
 async function initializeStatePage() {
     const player = getActivePlayer();
@@ -22,6 +25,8 @@ async function initializeStatePage() {
 
     const abbreviation = new URLSearchParams(window.location.search)
         .get("state");
+    const searchParams = new URLSearchParams(window.location.search);
+    const showAddedToast = searchParams.get("added") === "1";
 
     if (!abbreviation) {
         window.location.href = "./collection.html";
@@ -53,11 +58,29 @@ async function initializeStatePage() {
     stateName.textContent = state.name;
     stateNickname.textContent = state.nickname || "";
 
+    if (stateTypeLabel) {
+        stateTypeLabel.textContent = state.abbreviation === "DC"
+            ? "COLLECTED DISTRICT"
+            : state.abbreviation === "ON"
+                ? "COLLECTED PROVINCE"
+                : "COLLECTED STATE";
+    }
+
+    if (stateCapitalLabel) {
+        if (!state.isBonus) {
+            stateCapitalLabel.textContent = "STATE CAPITAL";
+        } else if (state.abbreviation === "DC") {
+            stateCapitalLabel.textContent = "DISTRICT SEAT";
+        } else {
+            stateCapitalLabel.textContent = "CAPITAL";
+        }
+    }
+
     statePlateImage.src = state.plateImage;
     statePlateImage.alt = `${state.name} license plate`;
 
     stateFlagImage.src = state.flag;
-    stateFlagImage.alt = `${state.name} state flag`;
+    stateFlagImage.alt = `${state.name} flag`;
 
     stateCapital.textContent = state.capital;
     stateAbbreviation.textContent = state.abbreviation;
@@ -78,6 +101,21 @@ async function initializeStatePage() {
         card.append(number, text);
         stateFactsList.appendChild(card);
     });
+
+    if (showAddedToast && collectionToast) {
+        collectionToast.hidden = false;
+        window.requestAnimationFrame(() => collectionToast.classList.add("is-visible"));
+
+        window.setTimeout(() => collectionToast.classList.remove("is-visible"), 1700);
+        window.setTimeout(() => { collectionToast.hidden = true; }, 2000);
+
+        searchParams.delete("added");
+        const updatedQuery = searchParams.toString();
+        const cleanUrl = updatedQuery
+            ? `${window.location.pathname}?${updatedQuery}`
+            : window.location.pathname;
+        window.history.replaceState({}, "", cleanUrl);
+    }
 }
 
 initializeStatePage();

@@ -10,7 +10,6 @@ import {
 const playerList = document.getElementById("player-list");
 const playerCount = document.getElementById("player-count");
 const continueButton = document.getElementById("continue-button");
-const selectionMessage = document.getElementById("selection-message");
 
 const dialog = document.getElementById("create-player-dialog");
 const createPlayerForm = document.getElementById("create-player-form");
@@ -96,10 +95,6 @@ function renderPlayers() {
     );
 
     continueButton.disabled = !validSelection;
-
-    selectionMessage.textContent = validSelection
-        ? `Continue as ${players.find(player => player.id === selectedPlayerId).name}`
-        : "Select a player to continue.";
 }
 
 function openCreateDialog() {
