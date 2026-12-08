@@ -2,7 +2,7 @@
 const PLAYER_STORAGE_KEY = "licensePlateCollector_players";
 const ACTIVE_PLAYER_KEY = "licensePlateCollector_activePlayer";
 
-const MAX_PLAYERS = 4;
+const MAX_PLAYERS = 6;
 
 export function getPlayers() {
     try {
@@ -51,7 +51,7 @@ export function createPlayer(name) {
     const players = getPlayers();
 
     if (players.length >= MAX_PLAYERS) {
-        throw new Error("All four player slots are occupied.");
+        throw new Error("All six player slots are occupied.");
     }
 
     const duplicate = players.some(
