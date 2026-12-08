@@ -20,6 +20,7 @@ const progressRing = document.getElementById("progress-ring");
 
 const foundPlateButton = document.getElementById("found-plate-button");
 const discoveryPanel = document.getElementById("discovery-panel");
+const discoveryActionBar = document.getElementById("discovery-action-bar");
 
 const plateGrid = document.getElementById("plate-grid");
 
@@ -406,6 +407,11 @@ function renderCollection() {
 foundPlateButton.addEventListener("click", () => {
 
     discoveryPanel.hidden = !discoveryPanel.hidden;
+    discoveryActionBar.hidden = discoveryPanel.hidden;
+    document.querySelector(".dashboard-page").classList.toggle(
+        "has-discovery-action",
+        !discoveryPanel.hidden
+    );
 
     discoveryMessage.textContent = "";
 
@@ -418,6 +424,8 @@ foundPlateButton.addEventListener("click", () => {
 cancelButton.addEventListener("click", () => {
 
     discoveryPanel.hidden = true;
+    discoveryActionBar.hidden = true;
+    document.querySelector(".dashboard-page").classList.remove("has-discovery-action");
 
     selectedStateCode = "";
 
@@ -435,9 +443,10 @@ addStateButton.addEventListener("click", () => {
 
     const result = recordStateDiscovery(selectedStateCode);
 
-    if (result) {
+    if (result.success) {
 
-        discoveryMessage.textContent = "Plate added to your collection!";
+        const foundState = states.find(state => state.abbreviation === selectedStateCode);
+        discoveryMessage.textContent = `${foundState?.name || selectedStateCode} added! You earned ${result.pointsAwarded} points${result.pointsAwarded === 15 ? " (including the 5-point first-finder bonus)" : ""}.`;
 
         addStateButton.disabled = true;
 
@@ -450,6 +459,8 @@ addStateButton.addEventListener("click", () => {
         activePlayer = getActivePlayer();
         renderDashboard();
 
+    } else if (result.alreadyCollected) {
+        discoveryMessage.textContent = "You've already collected this plate.";
     }
 
 });

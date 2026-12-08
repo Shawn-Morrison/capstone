@@ -122,6 +122,10 @@ img {
     padding-bottom: calc(var(--nav-height) + 20px + env(safe-area-inset-bottom));
 }
 
+.dashboard-page.has-discovery-action {
+    padding-bottom: calc(var(--nav-height) + 92px + env(safe-area-inset-bottom));
+}
+
 .screen-heading {
     padding: 38px 24px 22px;
 }
@@ -876,6 +880,24 @@ img {
 }
 
 /* ---------- DISCOVERY PANEL ---------- */
+
+.discovery-action-bar {
+    position: fixed;
+    z-index: 60;
+    bottom: calc(var(--nav-height) + 8px + env(safe-area-inset-bottom));
+    left: 50%;
+    width: min(100%, var(--page-width));
+    padding: 10px 20px;
+    transform: translateX(-50%);
+    border-top: 1px solid var(--border);
+    background: rgb(255 253 247 / 97%);
+    box-shadow: 0 -5px 16px rgb(65 72 51 / 8%);
+    backdrop-filter: blur(14px);
+}
+
+.discovery-action-bar .btn {
+    margin: 0;
+}
 
 .discovery-panel {
     margin-top: 20px;

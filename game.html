@@ -72,17 +72,12 @@
                 </div>
 
                 <p class="panel-description">
-                    Choose a state to add to your collection.
+                    Choose a plate to add to your collection.
                 </p>
 
                 <div id="plate-grid" class="plate-grid"></div>
 
                 <p id="discovery-message" class="discovery-message" role="status"></p>
-
-                <button id="add-state-button" class="btn btn-primary" disabled>
-                    Add to My Collection
-                    <span aria-hidden="true">›</span>
-                </button>
 
                 <a href="./collection.html" id="view-collection-link" class="view-collection-link" hidden>
                     View my collection
@@ -102,6 +97,13 @@
 
         </section>
     </main>
+
+    <div id="discovery-action-bar" class="discovery-action-bar" hidden>
+        <button id="add-state-button" class="btn btn-primary" disabled>
+            Add to My Collection
+            <span aria-hidden="true">›</span>
+        </button>
+    </div>
 
     <nav class="bottom-nav" aria-label="Main navigation">
         <a href="./game.html" class="nav-item active">

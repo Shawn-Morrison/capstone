@@ -199,7 +199,14 @@ export function recordStateDiscovery(stateAbbreviation) {
 
     player.discoveredStates.push(abbreviation);
 
-    const pointsAwarded = 10;
+    const foundByAnotherPlayer = players.some(otherPlayer =>
+        otherPlayer.id !== player.id &&
+        (otherPlayer.discoveredStates || []).some(
+            state => String(state).toUpperCase() === abbreviation
+        )
+    );
+
+    const pointsAwarded = foundByAnotherPlayer ? 10 : 15;
 
     player.totalPoints = (Number(player.totalPoints) || 0) + pointsAwarded;
 
