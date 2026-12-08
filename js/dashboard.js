@@ -62,7 +62,7 @@ async function initializeDashboard() {
 
     if (!states.length) {
 
-        collectionList.textContent =
+        plateGrid.textContent =
             "Unable to load state information. Please check states.json.";
 
         return;
@@ -70,8 +70,6 @@ async function initializeDashboard() {
     }
 
     renderDashboard();
-
-    renderStateOptions();
 
     renderPlateGrid();
 
@@ -93,7 +91,7 @@ function renderDashboard() {
 
     const discoveredStates = activePlayer.discoveredStates || [];
 
-    const discoveredCount = discoveredStates.length;
+    const discoveredCount = states.filter(state => !state.isBonus && isCollected(state.abbreviation)).length;
 
     const percentage = Math.min(
         100,
@@ -110,8 +108,6 @@ function renderDashboard() {
     progressText.textContent = `${percentage.toFixed(0)}%`;
 
    progressRing.style.setProperty("--progress", `${percentage * 3.6}deg`);
-
-    renderCollection();
 
 }
 
@@ -329,17 +325,11 @@ function addStateToCollection() {
 
             selectedStateCode = "";
 
-            stateSelect.value = "";
-
             addStateButton.disabled = true;
 
             renderDashboard();
 
-            renderStateOptions();
-
             renderPlateGrid();
-
-            renderStatePreview();
 
         }
 
@@ -457,7 +447,8 @@ addStateButton.addEventListener("click", () => {
 
         renderPlateGrid();
 
-        updateDashboard();
+        activePlayer = getActivePlayer();
+        renderDashboard();
 
     }
 

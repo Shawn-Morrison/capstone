@@ -1,88 +1,55 @@
-
 [
-  {
-    "name": "Texas",
-    "abbreviation": "TX",
-    "capital": "Austin",
-    "nickname": "The Lone Star State",
-    "motto": "Friendship",
-    "statehood": {
-      "date": "1845-12-29",
-      "year": 1845,
-      "order": 28
-    },
-    "symbols": {
-      "bird": "Northern Mockingbird",
-      "flower": "Bluebonnet",
-      "tree": "Pecan",
-      "mammal": "Texas Longhorn",
-      "reptile": "Texas Horned Lizard",
-      "fruit": "Texas Red Grapefruit"
-    },
-    "funFacts": [
-      "Texas was once an independent country known as the Republic of Texas.",
-      "Texas joined the United States as the 28th state.",
-      "The Texas state motto is Friendship.",
-      "The pecan is both the official state tree and state health nut."
-    ],
-    "flag": "images/flags/texas.jpg",
-    "plateImage": "images/plates/texas.png"
-  },
-  {
-    "name": "Oklahoma",
-    "abbreviation": "OK",
-    "capital": "Oklahoma City",
-    "nickname": "The Sooner State",
-    "motto": "Labor Omnia Vincit",
-    "mottoTranslation": "Labor Conquers All Things",
-    "statehood": {
-      "date": "1907-11-16",
-      "year": 1907,
-      "order": 46
-    },
-    "symbols": {
-      "bird": "Scissor-tailed Flycatcher",
-      "flower": "Oklahoma Rose",
-      "floralEmblem": "Mistletoe",
-      "tree": "Eastern Redbud",
-      "animal": "American Bison",
-      "wildflower": "Indian Blanket",
-      "instrument": "Fiddle"
-    },
-    "funFacts": [
-      "Oklahoma became the 46th state on November 16, 1907.",
-      "The state flag features an Osage warrior's shield.",
-      "Oklahoma has 77 counties.",
-      "The name Oklahoma comes from Choctaw words meaning red people."
-    ],
-    "flag": "images/flags/oklahoma.jpg",
-    "plateImage": "images/plates/oklahoma.png"
-  },
-  {
-    "name": "Colorado",
-    "abbreviation": "CO",
-    "capital": "Denver",
-    "nickname": "The Centennial State",
-    "motto": "Nil Sine Numine",
-    "mottoTranslation": "Nothing Without the Deity",
-    "statehood": {
-      "date": "1876-08-01",
-      "year": 1876,
-      "order": 38
-    },
-    "symbols": {
-      "bird": "Lark Bunting",
-      "flower": "Rocky Mountain Columbine",
-      "tree": "Colorado Blue Spruce",
-      "animal": "Rocky Mountain Bighorn Sheep",
-      "fossil": "Stegosaurus"
-    },
-    "funFacts": [
-      "Colorado became the 38th state on August 1, 1876, the 100th anniversary of the Declaration of Independence.",
-      "Colorado has the highest average elevation of any U.S. state.",
-      "The Stegosaurus became Colorado's official state fossil after fourth-grade students campaigned for it."
-    ],
-    "flag": "images/flags/colorado.jpg",
-    "plateImage": "images/plates/colorado.png"
-  }
+  {"name":"Alabama","abbreviation":"AL","capital":"Montgomery","nickname":"The Yellowhammer State","funFacts":["Montgomery became the first permanent capital of the Confederate States of America in 1861.","The U.S. space program's first crewed rocket, Saturn I, was developed in Huntsville.","Alabama became the 22nd state on December 14, 1819."]},
+  {"name":"Alaska","abbreviation":"AK","capital":"Juneau","nickname":"The Last Frontier","funFacts":["Alaska is the largest U.S. state by area.","Juneau has no road connection to the rest of Alaska's road system.","Alaska became the 49th state on January 3, 1959."]},
+  {"name":"Arizona","abbreviation":"AZ","capital":"Phoenix","nickname":"The Grand Canyon State","funFacts":["The Grand Canyon lies entirely within Arizona.","Arizona is home to the saguaro cactus, which grows naturally only in the Sonoran Desert region.","Arizona became the 48th state on February 14, 1912."]},
+  {"name":"Arkansas","abbreviation":"AR","capital":"Little Rock","nickname":"The Natural State","funFacts":["Crater of Diamonds State Park lets visitors keep diamonds they find.","Hot Springs National Park protects a historic thermal spring area.","Arkansas became the 25th state on June 15, 1836."]},
+  {"name":"California","abbreviation":"CA","capital":"Sacramento","nickname":"The Golden State","funFacts":["California is the most populous U.S. state.","The highest point in the contiguous United States, Mount Whitney, is in California.","California became the 31st state on September 9, 1850."]},
+  {"name":"Colorado","abbreviation":"CO","capital":"Denver","nickname":"The Centennial State","funFacts":["Colorado became a state in 1876, the centennial year of the Declaration of Independence.","Mount Elbert is the highest summit in the Rocky Mountains.","Colorado has the highest mean elevation of any U.S. state."]},
+  {"name":"Connecticut","abbreviation":"CT","capital":"Hartford","nickname":"The Constitution State","funFacts":["The Fundamental Orders of Connecticut, adopted in 1639, are often described as an early written constitution.","The first hamburger sandwich is widely credited to Louis' Lunch in New Haven.","Connecticut became the fifth state on January 9, 1788."]},
+  {"name":"Delaware","abbreviation":"DE","capital":"Dover","nickname":"The First State","funFacts":["Delaware was the first state to ratify the U.S. Constitution, on December 7, 1787.","Delaware is the second-smallest state by area.","The state is named for the Delaware River and Bay."]},
+  {"name":"Florida","abbreviation":"FL","capital":"Tallahassee","nickname":"The Sunshine State","funFacts":["Florida has the longest coastline among the contiguous states.","The Florida Keys form an island chain extending southwest from the mainland.","Florida became the 27th state on March 3, 1845."]},
+  {"name":"Georgia","abbreviation":"GA","capital":"Atlanta","nickname":"The Peach State","funFacts":["Georgia was named for King George II of Great Britain.","Atlanta hosted the 1996 Summer Olympic Games.","Georgia became the fourth state on January 2, 1788."]},
+  {"name":"Hawaii","abbreviation":"HI","capital":"Honolulu","nickname":"The Aloha State","funFacts":["Hawaii is the only U.S. state made entirely of islands.","Hawaii's state fish is the humuhumunukunukuāpuaʻa, also called the reef triggerfish.","Hawaii became the 50th state on August 21, 1959."]},
+  {"name":"Idaho","abbreviation":"ID","capital":"Boise","nickname":"The Gem State","funFacts":["Idaho produces more potatoes than any other state.","The Frank Church–River of No Return Wilderness is the largest contiguous wilderness area in the lower 48 states.","Idaho became the 43rd state on July 3, 1890."]},
+  {"name":"Illinois","abbreviation":"IL","capital":"Springfield","nickname":"The Prairie State","funFacts":["The first McDonald's franchise opened in Des Plaines in 1955.","Chicago's nickname, the Windy City, predates its modern skyline.","Illinois became the 21st state on December 3, 1818."]},
+  {"name":"Indiana","abbreviation":"IN","capital":"Indianapolis","nickname":"The Hoosier State","funFacts":["Indianapolis has hosted the Indianapolis 500 since 1911.","Indiana's name means 'land of the Indians.'","Indiana became the 19th state on December 11, 1816."]},
+  {"name":"Iowa","abbreviation":"IA","capital":"Des Moines","nickname":"The Hawkeye State","funFacts":["Iowa has 99 counties, though Lee County has two county seats.","The Iowa State Fair is known for its annual life-size butter cow sculpture.","Iowa became the 29th state on December 28, 1846."]},
+  {"name":"Kansas","abbreviation":"KS","capital":"Topeka","nickname":"The Sunflower State","funFacts":["Mount Sunflower is the highest natural point in Kansas.","The geographic center of the contiguous United States is near Lebanon, Kansas.","Kansas became the 34th state on January 29, 1861."]},
+  {"name":"Kentucky","abbreviation":"KY","capital":"Frankfort","nickname":"The Bluegrass State","funFacts":["The Kentucky Derby has been run at Churchill Downs since 1875.","Mammoth Cave is the world's longest known cave system.","Kentucky became the 15th state on June 1, 1792."]},
+  {"name":"Louisiana","abbreviation":"LA","capital":"Baton Rouge","nickname":"The Pelican State","funFacts":["Louisiana is divided into parishes rather than counties.","New Orleans is widely regarded as the birthplace of jazz.","Louisiana became the 18th state on April 30, 1812."]},
+  {"name":"Maine","abbreviation":"ME","capital":"Augusta","nickname":"The Pine Tree State","funFacts":["Maine is the easternmost state in the contiguous United States.","Acadia National Park includes much of Mount Desert Island.","Maine became the 23rd state on March 15, 1820."]},
+  {"name":"Maryland","abbreviation":"MD","capital":"Annapolis","nickname":"The Old Line State","funFacts":["The U.S. Naval Academy has been located in Annapolis since 1845.","Maryland's state sport is jousting.","Maryland became the seventh state on April 28, 1788."]},
+  {"name":"Massachusetts","abbreviation":"MA","capital":"Boston","nickname":"The Bay State","funFacts":["The first public beach in the United States, Revere Beach, opened in Massachusetts in 1896.","The Boston Common dates to 1634 and is often called the oldest public park in the country.","Massachusetts became the sixth state on February 6, 1788."]},
+  {"name":"Michigan","abbreviation":"MI","capital":"Lansing","nickname":"The Great Lakes State","funFacts":["Michigan borders four of the five Great Lakes.","The state has more than 11,000 inland lakes.","Michigan became the 26th state on January 26, 1837."]},
+  {"name":"Minnesota","abbreviation":"MN","capital":"Saint Paul","nickname":"The North Star State","funFacts":["Minnesota is known as the Land of 10,000 Lakes; it has more than 11,000 lakes of at least ten acres.","The Mississippi River begins at Lake Itasca in Minnesota.","Minnesota became the 32nd state on May 11, 1858."]},
+  {"name":"Mississippi","abbreviation":"MS","capital":"Jackson","nickname":"The Magnolia State","funFacts":["The Mississippi River forms much of the state's western border.","The blues has deep roots in the Mississippi Delta.","Mississippi became the 20th state on December 10, 1817."]},
+  {"name":"Missouri","abbreviation":"MO","capital":"Jefferson City","nickname":"The Show-Me State","funFacts":["The Gateway Arch in St. Louis stands 630 feet tall.","The Pony Express began its first eastbound run from St. Joseph in 1860.","Missouri became the 24th state on August 10, 1821."]},
+  {"name":"Montana","abbreviation":"MT","capital":"Helena","nickname":"The Treasure State","funFacts":["Montana has the largest grizzly bear population in the lower 48 states.","The state's name comes from a Spanish word meaning mountainous.","Montana became the 41st state on November 8, 1889."]},
+  {"name":"Nebraska","abbreviation":"NE","capital":"Lincoln","nickname":"The Cornhusker State","funFacts":["Nebraska is the only state with a unicameral, nonpartisan legislature.","The Platte River valley is an important spring stop for migrating sandhill cranes.","Nebraska became the 37th state on March 1, 1867."]},
+  {"name":"Nevada","abbreviation":"NV","capital":"Carson City","nickname":"The Silver State","funFacts":["Nevada is the most mountainous state by number of named mountain ranges.","Much of Nevada lies within the Great Basin, which drains internally rather than to the sea.","Nevada became the 36th state on October 31, 1864."]},
+  {"name":"New Hampshire","abbreviation":"NH","capital":"Concord","nickname":"The Granite State","funFacts":["The first in the nation presidential primary is held in New Hampshire.","Mount Washington recorded a world-record wind gust of 231 miles per hour in 1934.","New Hampshire became the ninth state on June 21, 1788."]},
+  {"name":"New Jersey","abbreviation":"NJ","capital":"Trenton","nickname":"The Garden State","funFacts":["The first organized baseball game under modern rules was played in Hoboken in 1846.","New Jersey has more diners per square mile than any other state.","New Jersey became the third state on December 18, 1787."]},
+  {"name":"New Mexico","abbreviation":"NM","capital":"Santa Fe","nickname":"The Land of Enchantment","funFacts":["Santa Fe is the oldest state capital in the United States.","New Mexico has a long tradition of pueblo, Spanish, and Anglo cultural influences.","New Mexico became the 47th state on January 6, 1912."]},
+  {"name":"New York","abbreviation":"NY","capital":"Albany","nickname":"The Empire State","funFacts":["New York City was the first capital of the United States under the Constitution.","Niagara Falls lies on the border between New York and Ontario, Canada.","New York became the 11th state on July 26, 1788."]},
+  {"name":"North Carolina","abbreviation":"NC","capital":"Raleigh","nickname":"The Tar Heel State","funFacts":["The Wright brothers made the first powered airplane flight at Kitty Hawk in 1903.","Mount Mitchell is the highest peak east of the Mississippi River.","North Carolina became the 12th state on November 21, 1789."]},
+  {"name":"North Dakota","abbreviation":"ND","capital":"Bismarck","nickname":"The Peace Garden State","funFacts":["The International Peace Garden straddles the North Dakota–Manitoba border.","The state's Badlands include much of Theodore Roosevelt National Park.","North Dakota became the 39th state on November 2, 1889."]},
+  {"name":"Ohio","abbreviation":"OH","capital":"Columbus","nickname":"The Buckeye State","funFacts":["Ohio has produced more U.S. presidents than any state except Virginia, depending on birthplace counts.","The first professional baseball team, the Cincinnati Red Stockings, formed in 1869.","Ohio became the 17th state on March 1, 1803."]},
+  {"name":"Oklahoma","abbreviation":"OK","capital":"Oklahoma City","nickname":"The Sooner State","funFacts":["Oklahoma became the 46th state on November 16, 1907.","The name Oklahoma comes from Choctaw words commonly translated as 'red people.'","The state flag features an Osage shield decorated with peace symbols."]},
+  {"name":"Oregon","abbreviation":"OR","capital":"Salem","nickname":"The Beaver State","funFacts":["Crater Lake is the deepest lake in the United States.","Oregon has a law requiring self-service at gas stations only in limited circumstances; attendants traditionally pump fuel.","Oregon became the 33rd state on February 14, 1859."]},
+  {"name":"Pennsylvania","abbreviation":"PA","capital":"Harrisburg","nickname":"The Keystone State","funFacts":["The Declaration of Independence and U.S. Constitution were debated and signed in Philadelphia.","The first American daily newspaper was published in Philadelphia in 1784.","Pennsylvania became the second state on December 12, 1787."]},
+  {"name":"Rhode Island","abbreviation":"RI","capital":"Providence","nickname":"The Ocean State","funFacts":["Rhode Island is the smallest U.S. state by area.","The first armed act of the American Revolution is often associated with the 1772 burning of the Gaspee.","Rhode Island became the 13th state on May 29, 1790."]},
+  {"name":"South Carolina","abbreviation":"SC","capital":"Columbia","nickname":"The Palmetto State","funFacts":["Fort Sumter in Charleston Harbor was where the Civil War began in 1861.","South Carolina's state tree is the cabbage palmetto.","South Carolina became the eighth state on May 23, 1788."]},
+  {"name":"South Dakota","abbreviation":"SD","capital":"Pierre","nickname":"The Mount Rushmore State","funFacts":["Mount Rushmore's four presidential sculptures were completed in 1941.","The geographic center of the United States, including Alaska and Hawaii, is near Belle Fourche.","South Dakota became the 40th state on November 2, 1889."]},
+  {"name":"Tennessee","abbreviation":"TN","capital":"Nashville","nickname":"The Volunteer State","funFacts":["The Great Smoky Mountains National Park is the most visited U.S. national park.","Memphis is closely associated with the development of blues and rock and roll.","Tennessee became the 16th state on June 1, 1796."]},
+  {"name":"Texas","abbreviation":"TX","capital":"Austin","nickname":"The Lone Star State","funFacts":["Texas was once an independent country known as the Republic of Texas.","Texas joined the United States as the 28th state.","The pecan is both the official state tree and state health nut."]},
+  {"name":"Utah","abbreviation":"UT","capital":"Salt Lake City","nickname":"The Beehive State","funFacts":["Utah is home to five national parks, often called the Mighty 5.","The Great Salt Lake is the largest saltwater lake in the Western Hemisphere.","Utah became the 45th state on January 4, 1896."]},
+  {"name":"Vermont","abbreviation":"VT","capital":"Montpelier","nickname":"The Green Mountain State","funFacts":["Montpelier is the least populous state capital in the United States.","Vermont was an independent republic from 1777 until it joined the Union.","Vermont became the 14th state on March 4, 1791."]},
+  {"name":"Virginia","abbreviation":"VA","capital":"Richmond","nickname":"The Old Dominion","funFacts":["Jamestown, founded in 1607, was the first permanent English settlement in North America.","Eight U.S. presidents were born in Virginia.","Virginia became the 10th state on June 25, 1788."]},
+  {"name":"Washington","abbreviation":"WA","capital":"Olympia","nickname":"The Evergreen State","funFacts":["Washington is the only U.S. state named after a president.","Mount Rainier is the highest volcano in the contiguous United States.","Washington became the 42nd state on November 11, 1889."]},
+  {"name":"West Virginia","abbreviation":"WV","capital":"Charleston","nickname":"The Mountain State","funFacts":["West Virginia separated from Virginia during the Civil War and joined the Union in 1863.","The New River Gorge Bridge is one of the longest steel arch bridges in the Western Hemisphere.","West Virginia became the 35th state on June 20, 1863."]},
+  {"name":"Wisconsin","abbreviation":"WI","capital":"Madison","nickname":"The Badger State","funFacts":["Wisconsin produces more cheese than any other U.S. state.","The state is home to the first kindergarten in the United States, founded in Watertown in 1856.","Wisconsin became the 30th state on May 29, 1848."]},
+  {"name":"Wyoming","abbreviation":"WY","capital":"Cheyenne","nickname":"The Equality State","funFacts":["Wyoming was the first U.S. territory to grant women the right to vote, in 1869.","Yellowstone National Park, established in 1872, is mostly in Wyoming.","Wyoming became the 44th state on July 10, 1890."]},
+  {"name":"Washington, D.C.","abbreviation":"DC","capital":"Washington","nickname":"The Nation's Capital","isBonus":true,"imageSlug":"washington-dc","funFacts":["Washington, D.C. is a federal district and is not a state.","The district was established in 1790 and named for George Washington.","The U.S. Capitol, White House, and Supreme Court are located in the district."]},
+  {"name":"Sonora, Mexico","abbreviation":"SO","capital":"Hermosillo","nickname":"The Desert State","isBonus":true,"imageSlug":"sonora-mexico","funFacts":["Sonora is a state in northwestern Mexico.","The Sonoran Desert spans parts of Sonora, Arizona, and California.","Hermosillo is the capital and largest city of Sonora."]},
+  {"name":"Ontario, Canada","abbreviation":"ON","capital":"Toronto","nickname":"The Heartland Province","isBonus":true,"imageSlug":"ontario-canada","funFacts":["Ontario is Canada's most populous province.","Toronto is the capital of Ontario.","Ontario shares the Niagara Falls region with New York State."]}
 ]

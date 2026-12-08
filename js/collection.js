@@ -27,7 +27,9 @@ async function initializeCollection() {
     }
 
     const discovered = player.discoveredStates || [];
-    const count = discovered.length;
+    const count = states.filter(state => !state.isBonus && discovered.some(
+        code => String(code).toUpperCase() === state.abbreviation
+    )).length;
     const percentage = Math.min(100, (count / 50) * 100);
 
     playerName.textContent = player.name;
