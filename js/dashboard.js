@@ -12,13 +12,16 @@ import {
 // =====================================
 
 const playerName = document.getElementById("player-name");
+const playerAvatar = document.getElementById("player-avatar");
 const totalPoints = document.getElementById("total-points");
 const stateCount = document.getElementById("state-count");
+const recentDiscoveries = document.getElementById("recent-discoveries");
 
 const progressText = document.getElementById("progress-text");
 const progressRing = document.getElementById("progress-ring");
 
 const foundPlateButton = document.getElementById("found-plate-button");
+const progressActionBar = document.getElementById("progress-action-bar");
 const discoveryPanel = document.getElementById("discovery-panel");
 const discoveryActionBar = document.getElementById("discovery-action-bar");
 
@@ -28,7 +31,6 @@ const addStateButton = document.getElementById("add-state-button");
 const cancelButton = document.getElementById("close-discovery-button");
 
 const discoveryMessage = document.getElementById("discovery-message");
-const discoveryPlayerName = document.getElementById("discovery-player-name");
 
 
 // =====================================
@@ -57,6 +59,8 @@ async function initializeDashboard() {
 
     }
 
+    renderPlayerAvatar(activePlayer.name);
+
     // Retrieve state information from JSON
     states = await getStates();
 
@@ -72,6 +76,11 @@ async function initializeDashboard() {
     renderDashboard();
 
     renderPlateGrid();
+
+    if (window.location.hash === "#discovery-panel") {
+        setDiscoveryPanelOpen(true);
+        requestAnimationFrame(() => discoveryPanel.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
 
 }
 
@@ -89,8 +98,6 @@ function renderDashboard() {
         return;
     }
 
-    const discoveredStates = activePlayer.discoveredStates || [];
-
     const discoveredCount = states.filter(state => !state.isBonus && isCollected(state.abbreviation)).length;
 
     const percentage = Math.min(
@@ -99,6 +106,8 @@ function renderDashboard() {
     );
 
     playerName.textContent = activePlayer.name;
+
+    renderPlayerAvatar(activePlayer.name);
 
     totalPoints.textContent =
         (Number(activePlayer.totalPoints) || 0).toLocaleString();
@@ -109,6 +118,78 @@ function renderDashboard() {
 
    progressRing.style.setProperty("--progress", `${percentage * 3.6}deg`);
 
+    renderRecentDiscoveries();
+
+}
+
+function renderPlayerAvatar(name) {
+    const initials = name
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(part => Array.from(part)[0])
+        .join("")
+        .toUpperCase();
+
+    playerAvatar.textContent = initials;
+    playerAvatar.setAttribute("aria-label", `Switch player (${name})`);
+}
+
+function renderRecentDiscoveries() {
+    recentDiscoveries.innerHTML = "";
+
+    const sightings = Array.isArray(activePlayer.sightings) && activePlayer.sightings.length
+        ? activePlayer.sightings
+        : (activePlayer.discoveredStates || []).map(state => ({ state }));
+
+    const recentSightings = [...sightings]
+        .reverse()
+        .filter(sighting => states.some(
+            state => state.abbreviation === String(sighting.state).toUpperCase()
+        ))
+        .slice(0, 3);
+
+    if (!recentSightings.length) {
+        const message = document.createElement("p");
+        message.className = "empty-message";
+        message.textContent = "Your latest plate discoveries will appear here.";
+        recentDiscoveries.appendChild(message);
+        return;
+    }
+
+    recentSightings.forEach(sighting => {
+        const state = states.find(
+            item => item.abbreviation === String(sighting.state).toUpperCase()
+        );
+
+        const card = document.createElement("a");
+        card.className = "recent-item";
+        card.href = `./state.html?state=${encodeURIComponent(state.abbreviation)}`;
+
+        const image = document.createElement("img");
+        image.src = state.plateImage;
+        image.alt = `${state.name} license plate`;
+
+        const details = document.createElement("span");
+        const name = document.createElement("strong");
+        name.textContent = state.name;
+
+        const foundDate = document.createElement("small");
+        const date = sighting.date ? new Date(sighting.date) : null;
+        foundDate.textContent = date && !Number.isNaN(date.getTime())
+            ? `Found ${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
+            : "Recently found";
+
+        details.append(name, foundDate);
+
+        const arrow = document.createElement("span");
+        arrow.className = "recent-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+
+        card.append(image, details, arrow);
+        recentDiscoveries.appendChild(card);
+    });
 }
 
 
@@ -205,11 +286,11 @@ function renderPlateGrid() {
         selectionMarker.setAttribute("aria-hidden", "true");
         selectionMarker.textContent = "✓";
 
-plateCard.append(
-    plateImage,
-    stateName,
-    selectionMarker
-);
+        plateCard.append(
+            plateImage,
+            stateName,
+            selectionMarker
+        );
 
         plateCard.addEventListener("click", () => {
 
@@ -242,6 +323,27 @@ function selectState(stateAbbreviation) {
 
     renderPlateGrid();
 
+}
+
+function setDiscoveryPanelOpen(isOpen) {
+    discoveryPanel.hidden = !isOpen;
+    progressActionBar.hidden = isOpen;
+    discoveryActionBar.hidden = !isOpen;
+
+    document.querySelector(".dashboard-page").classList.toggle(
+        "has-discovery-action",
+        isOpen
+    );
+
+    if (isOpen) {
+        discoveryMessage.textContent = "";
+        renderPlateGrid();
+        return;
+    }
+
+    selectedStateCode = "";
+    addStateButton.disabled = true;
+    renderPlateGrid();
 }
 
 
@@ -412,35 +514,14 @@ function renderCollection() {
 // EVENT LISTENERS
 // =====================================
 
-foundPlateButton.addEventListener("click", () => {
-
-    discoveryPanel.hidden = !discoveryPanel.hidden;
-    discoveryActionBar.hidden = discoveryPanel.hidden;
-    document.querySelector(".dashboard-page").classList.toggle(
-        "has-discovery-action",
-        !discoveryPanel.hidden
-    );
-
-    discoveryMessage.textContent = "";
-
-    if (!discoveryPanel.hidden) {
-        renderPlateGrid();
-    }
-
+foundPlateButton.addEventListener("click", event => {
+    event.preventDefault();
+    setDiscoveryPanelOpen(true);
+    discoveryPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 cancelButton.addEventListener("click", () => {
-
-    discoveryPanel.hidden = true;
-    discoveryActionBar.hidden = true;
-    document.querySelector(".dashboard-page").classList.remove("has-discovery-action");
-
-    selectedStateCode = "";
-
-    addStateButton.disabled = true;
-
-    renderPlateGrid();
-
+    setDiscoveryPanelOpen(false);
 });
 
 addStateButton.addEventListener("click", () => {
